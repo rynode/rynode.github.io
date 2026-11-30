@@ -907,7 +907,8 @@ var currentHighlight = "darcula";
 
 function setServer(server) {
 	currentServer = server;
-	ws.close();
+	if (ws) ws.close();
+	localStorageSet("server", server);
 }
 
 function setScheme(scheme) {
@@ -956,6 +957,10 @@ $("#highlight-selector").onchange = function (e) {
 };
 
 // Load sidebar configaration values from local storage if available
+if (localStorageGet("server")) {
+	setServer(localStorageGet("server"));
+}
+
 if (localStorageGet("scheme")) {
 	setScheme(localStorageGet("scheme"));
 }
